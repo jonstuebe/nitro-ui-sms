@@ -1,0 +1,22 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+  <uses-permission android:name="android.permission.INTERNET" />
+  <!-- nitro-ui-sms: see whether an app handles smsto: (package visibility, Android 11+). -->
+  <queries>
+    <intent>
+      <action android:name="android.intent.action.SENDTO" />
+      <data android:scheme="smsto" />
+    </intent>
+  </queries>
+  <application android:label="@string/app_name" android:theme="@style/NitroUITheme">
+    <activity android:name=".MainActivity" android:enableOnBackInvokedCallback="true" android:exported="true" android:launchMode="singleTask">
+      <intent-filter>
+        <action android:name="android.intent.action.MAIN" />
+        <category android:name="android.intent.category.LAUNCHER" />
+      </intent-filter>
+    </activity>
+    <!-- nitro-ui-sms: hands the messaging app the attachments. -->
+    <provider android:name="com.margelo.nitro.nitroui.sms.SMSFileProvider" android:authorities="${applicationId}.sms.fileprovider" android:exported="false" android:grantUriPermissions="true">
+      <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/sms_file_paths" />
+    </provider>
+  </application>
+</manifest>

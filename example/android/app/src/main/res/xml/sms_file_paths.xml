@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- What nitro-ui-sms's FileProvider serves: cache/SMS, where it copies each attachment before sharing it. -->
+<paths>
+  <cache-path name="sms" path="SMS/" />
+</paths>

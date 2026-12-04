@@ -1,0 +1,6 @@
+{
+  "name": "SMSExample",
+  "modules": [
+    "Modules/*"
+  ]
+}
