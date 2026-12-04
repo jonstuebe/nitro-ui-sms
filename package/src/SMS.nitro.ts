@@ -47,7 +47,7 @@ export interface SMSResponse {
 /**
  * The system SMS composer: `MFMessageComposeViewController` on iOS, the
  * default messaging app through an `smsto:` or `ACTION_SEND` intent on
- * Android. nitro-ui 0.3.0 has no SMS API.
+ * Android.
  */
 @iOS({ language: 'swift', implementation: { className: 'HybridSMS' } })
 @Android({ language: 'kotlin', implementation: { className: 'HybridSMS' } })

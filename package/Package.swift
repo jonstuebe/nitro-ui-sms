@@ -3,7 +3,7 @@
 import Foundation
 import PackageDescription
 
-let name = "SMS"
+let name = "NitroSMS"
 let generated = "nitrogen/generated"
 let nitroDependencies: [Target.Dependency] = [
   .product(name: "NitroModules", package: "nitro-core")
@@ -14,7 +14,7 @@ let cxxSettings: [CXXSetting] = [
   .disableWarning("nullability-extension"),
 ]
 let swiftSources = ["ios", "\(generated)/apple/swift"]
-let bridgeSources = ["c++", "SMS-Swift-Cxx-Bridge.cpp", "SMSAutolinking.cpp"]
+let bridgeSources = ["c++", "NitroSMS-Swift-Cxx-Bridge.cpp", "NitroSMSAutolinking.cpp"]
 // Handwritten C++ in cpp/ is shared with Android and compiles with the generated shared C++.
 let userCxxSources = ["cpp"].filter(exists)
 let cxxSources = ["\(generated)/shared/c++"] + userCxxSources
@@ -124,4 +124,3 @@ func excludes(in path: String, keeping sources: [String]) -> [String] {
     }
   }
 }
-

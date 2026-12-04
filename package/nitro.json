@@ -1,18 +1,19 @@
 {
+  "$schema": "https://nitro.margelo.com/nitro.schema.json",
   "environment": "bare",
   "cxxNamespace": [
-    "app",
+    "nitroui",
     "sms"
   ],
   "apple": {
-    "moduleName": "SMS"
+    "moduleName": "NitroSMS"
   },
   "android": {
     "namespace": [
-      "app",
+      "nitroui",
       "sms"
     ],
-    "cxxLibName": "SMS"
+    "cxxLibName": "NitroSMS"
   },
   "ignorePaths": [
     "**/node_modules",

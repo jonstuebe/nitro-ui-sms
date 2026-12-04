@@ -1,4 +1,4 @@
-package com.margelo.nitro.app.sms
+package com.margelo.nitro.nitroui.sms
 
 import android.app.Activity
 import android.content.ActivityNotFoundException
@@ -19,7 +19,7 @@ import java.io.IOException
 /**
  * The SMS composer, after expo-sms: the messaging app, opened with an
  * `smsto:` intent, or `ACTION_SEND` when there are attachments. Calls arrive
- * on the main Looper, like the rest of the app's Android UI code.
+ * on the main Looper, like NitroUI's other Android UI code.
  *
  * The messaging app doesn't say whether anything was sent, so the promise
  * resolves `unknown` when the app's Activity resumes after it, as Expo does.
@@ -122,9 +122,9 @@ class HybridSMS : HybridSMSSpec() {
       file = file.copyTo(target, overwrite = true)
     }
     val contentUri = try {
-      FileProvider.getUriForFile(activity, "${activity.packageName}.imagepicker.fileprovider", file)
+      FileProvider.getUriForFile(activity, "${activity.packageName}.sms.fileprovider", file)
     } catch (error: IllegalArgumentException) {
-      throw IOException("This app's AndroidManifest.xml doesn't let its FileProvider serve cache/SMS.", error)
+      throw IOException("This app's AndroidManifest.xml doesn't declare SMSFileProvider with authority '${activity.packageName}.sms.fileprovider' serving cache/SMS.", error)
     }
     Shareable(contentUri, mimeType)
   }

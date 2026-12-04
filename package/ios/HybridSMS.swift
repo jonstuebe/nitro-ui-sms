@@ -5,7 +5,7 @@ internal import UIKit
 internal import UniformTypeIdentifiers
 
 /// The system SMS composer, `MFMessageComposeViewController`, after
-/// expo-sms. Like the rest of the app's UIKit code, calls run on the main
+/// expo-sms. Like NitroUI's other UIKit code, calls run on the main
 /// thread, where the host makes them.
 final class HybridSMS: HybridSMSSpec {
   /// The open composer's delegate, which holds its promise. One composer at
@@ -17,7 +17,7 @@ final class HybridSMS: HybridSMSSpec {
   }
 
   func sendSMS(addresses: [String], message: String, attachments: [SMSAttachment]) throws -> any Promise<SMSResponse> {
-    let promise = Promise___SMS__SMSResponse.pending()
+    let promise = Promise___NitroSMS__SMSResponse.pending()
     guard pending == nil else {
       promise.resolve(result: Self.failure(.alreadycomposing, "A message composer is already open."))
       return promise
