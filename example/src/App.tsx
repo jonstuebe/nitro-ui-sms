@@ -5,7 +5,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { DemoFiles } from 'app-demofiles'
 import { isAvailableAsync, sendSMSAsync, SMSError, type SMSOptions } from 'nitro-ui-sms'
-import { ScrollView, TapGestureRecognizer, Text, useColorScheme, useSafeAreaInsets, View } from 'nitro-ui-renderer'
+import { ScrollView, ScrollViewContent, TapGestureRecognizer, Text, useColorScheme, useSafeAreaInsets, View } from 'nitro-ui-renderer'
 
 const files = new DemoFiles()
 
@@ -95,11 +95,25 @@ function SMSDemo() {
     })
   }
 
+  const withImages = () => {
+    let uris: string[]
+    try {
+      uris = ['SMS/nitro-ui-sms-1.png', 'SMS/nitro-ui-sms-2.png'].map((path) => files.writeCacheFile(path, image))
+    } catch (error) {
+      log(`With two images: couldn't write the files: ${String(error)}`)
+      return
+    }
+    // The second has no mimeType or filename, so both are worked out from the file.
+    send('With two images', several, 'Two blue squares, attached.', {
+      attachments: [{ uri: uris[0]!, mimeType: 'image/png', filename: 'first.png' }, { uri: uris[1]! }]
+    })
+  }
+
   const busy = open > 0
 
   return (
     <ScrollView layout={{ flex: 1 }}>
-      <View layout={{ paddingTop: insets.top + 12, paddingBottom: insets.bottom + 20, paddingHorizontal: 20, gap: 10 }}>
+      <ScrollViewContent layout={{ paddingTop: insets.top + 12, paddingBottom: insets.bottom + 20, paddingHorizontal: 20, gap: 10 }}>
         <Text fontSize={28} color={0x0a84ffff}>
           nitro-ui-sms
         </Text>
@@ -121,6 +135,12 @@ function SMSDemo() {
           onPress={() => send('Three recipients', several, 'Hello to all three of you.')}
         />
         <Button label="Text with an image" disabled={busy} onPress={withImage} />
+        <Button label="Text with two images" disabled={busy} onPress={withImages} />
+        <Button
+          label="Text nobody (empty recipients)"
+          disabled={busy}
+          onPress={() => send('No recipients', [], 'Pick someone in the composer.')}
+        />
         <Button
           label="Open, then cancel"
           disabled={busy}
@@ -136,6 +156,15 @@ function SMSDemo() {
           }
         />
         <Button
+          label="Attach a web URL (fails)"
+          disabled={busy}
+          onPress={() =>
+            send('Web URL', one, 'This never opens.', {
+              attachments: { uri: 'https://example.com/image.png', mimeType: 'image/png' }
+            })
+          }
+        />
+        <Button
           label="Compose twice (second fails)"
           disabled={busy}
           onPress={() => {
@@ -143,7 +172,7 @@ function SMSDemo() {
             send('Second composer', one, 'The second of two.')
           }}
         />
-      </View>
+      </ScrollViewContent>
     </ScrollView>
   )
 }
